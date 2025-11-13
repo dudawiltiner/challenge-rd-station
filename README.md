@@ -1,70 +1,106 @@
-# Getting Started with Create React App
+# Recomendador de Produtos RD Station - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este é o frontend da aplicação Recomendador de Produtos RD Station, desenvolvido com React.js.
 
-## Available Scripts
+## 🚀 Como Rodar o Projeto
 
-In the project directory, you can run:
+### Pré-requisitos
 
-### `yarn start`
+- **Node.js**: Versão 18.3 ou superior
+- **Yarn**: Gerenciador de pacotes
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Instalação
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+# Instalar dependências
+yarn install
+```
 
-### `yarn test`
+### Configuração de Variáveis de Ambiente
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Crie um arquivo `.env.local` na pasta `frontend` com a URL da API:
 
-### `yarn build`
+```env
+REACT_APP_API_BASE_URL=http://localhost:3001
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Nota**: Se não criar o arquivo `.env.local`, a aplicação usará `http://localhost:3001` como padrão.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Execução
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Importante**: O backend (json-server) deve estar rodando antes de iniciar o frontend.
 
-### `yarn eject`
+1. **Inicie o backend** (em outro terminal):
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+   ```bash
+   cd ../backend
+   yarn start
+   # Servidor rodando em http://localhost:3001
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Inicie o frontend**:
+   ```bash
+   yarn start
+   # Aplicação rodando em http://localhost:3000
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Scripts Disponíveis
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- `yarn start`: Inicia a aplicação em modo de desenvolvimento
+- `yarn test`: Executa os testes unitários
+- `yarn build`: Cria build de produção
+- `yarn lint`: Executa o linter
+- `yarn lint:fix`: Corrige problemas do linter automaticamente
 
-## Learn More
+## 📚 Documentação Completa
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Para informações detalhadas sobre:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Arquitetura da solução
+- Decisões técnicas
+- Fluxo de dados
+- Performance e complexidade
+- Testes
 
-### Code Splitting
+Consulte o arquivo **[DOCUMENTACAO.md](./DOCUMENTACAO.md)**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🛠️ Tecnologias Utilizadas
 
-### Analyzing the Bundle Size
+- **React.js 18.2.0**: Framework front-end
+- **React Query (@tanstack/react-query)**: Gerenciamento de estado servidor e cache
+- **Axios**: Cliente HTTP para requisições à API
+- **Tailwind CSS**: Framework CSS utilitário
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📁 Estrutura do Projeto
 
-### Making a Progressive Web App
+```
+src/
+├── components/          # Componentes React
+│   ├── Form/          # Formulário de seleção
+│   ├── RecommendationList/  # Lista de recomendações
+│   └── shared/        # Componentes compartilhados
+├── hooks/             # Hooks customizados
+├── services/          # Serviços e lógica de negócios
+├── mocks/             # Dados mockados para testes
+├── App.js             # Componente principal
+└── index.js           # Entry point
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🧪 Testes
 
-### Advanced Configuration
+Execute os testes com:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+yarn test
+```
 
-### Deployment
+Os testes cobrem:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- Lógica de recomendação (SingleProduct e MultipleProducts)
+- Casos de borda
+- Validações de entrada
 
-### `yarn build` fails to minify
+## 📝 Notas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Este código foi desenvolvido com assistência de IA e supervisionado e melhorado pelo desenvolvedor. Todas as decisões de como desenvolver e quais ferramentas se utilizar foi do desenvolvedor.
+- Consulte [DOCUMENTACAO.md](./DOCUMENTACAO.md) para informações detalhadas sobre a implementação
